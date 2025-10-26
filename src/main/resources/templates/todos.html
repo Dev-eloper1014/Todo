@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Todo List</title>
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css">
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark mb-4">
+    <a class="navbar-brand" href="/todos">TodoApp</a>
+    <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav"
+            aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ml-auto">
+            <li class="nav-item">
+                <a class="nav-link" href="/todos">Home</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="/todos/new">Add Todo</a>
+            </li>
+        </ul>
+    </div>
+</nav>
+
+<div class="container">
+
+    <!-- Filter Buttons -->
+    <div class="mb-3">
+        <a th:href="@{/todos(status='ALL')}" class="btn btn-outline-primary btn-sm"
+           th:classappend="${selectedStatus == 'ALL'} ? ' active'">All</a>
+        <a th:href="@{/todos(status='PENDING')}" class="btn btn-outline-warning btn-sm"
+           th:classappend="${selectedStatus == 'PENDING'} ? ' active'">Pending</a>
+        <a th:href="@{/todos(status='DONE')}" class="btn btn-outline-success btn-sm"
+           th:classappend="${selectedStatus == 'DONE'} ? ' active'">Done</a>
+    </div>
+    <div class="mb-3 text-right">
+        <a href="/todos/new" class="btn btn-primary">Add Todo</a>
+    </div>
+
+
+    <!-- Todo Table -->
+    <table class="table table-bordered table-hover">
+        <thead class="thead-dark">
+        <tr>
+            <th>Title</th>
+            <th>Description</th>
+            <th>Status</th>
+            <th>Created At</th>
+            <th>Actions</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="todo : ${todos}" th:class="${todo.status == 'DONE'} ? 'table-success'">
+            <td th:text="${todo.title}" th:class="${todo.status == 'DONE'} ? 'text-decoration-line-through'"></td>
+            <td th:text="${todo.description}" th:class="${todo.status == 'DONE'} ? 'text-decoration-line-through'"></td>
+            <td th:text="${todo.status}"></td>
+            <td th:text="${todo.createdAt != null} ? ${#temporals.format(todo.createdAt, 'dd-MM-yyyy HH:mm')} : ''"></td>
+            <td>
+                <a th:href="@{/todos/edit/{id}(id=${todo.id})}" class="btn btn-sm btn-info">Edit</a>
+                <a th:href="@{/todos/delete/{id}(id=${todo.id})}" class="btn btn-sm btn-danger">Delete</a>
+                <a th:if="${todo.status == 'PENDING'}"
+                   th:href="@{/todos/done/{id}(id=${todo.id})}"
+                   class="btn btn-sm btn-success">Mark Done</a>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+
+<script src="https://code.jquery.com/jquery-3.2.1.slim.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.12.9/umd/popper.min.js"></script>
+<script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/js/bootstrap.min.js"></script>
+</body>
+</html>
